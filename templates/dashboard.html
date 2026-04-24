@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Dashboard</h3>
+    <span class="badge bg-danger-subtle text-danger-emphasis p-2">Professional Blood Bank Portal</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card"><h6>Total Donors</h6><p>{{ stats.total_donors }}</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h6>Inventory Units</h6><p>{{ stats.total_inventory_units }}</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h6>Pending Requests</h6><p>{{ stats.pending_requests }}</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h6>Approved Requests</h6><p>{{ stats.approved_requests }}</p></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">Low Stock Alert</div>
+            <div class="card-body">
+                {% if low_stock %}
+                <ul class="list-group list-group-flush">
+                    {% for row in low_stock %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <strong>{{ row.blood_group }}</strong><span class="text-danger">{{ row.units_available }} units</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-success mb-0">All blood groups are sufficiently stocked.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">Recent Blood Requests</div>
+            <div class="card-body table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Patient</th><th>Group</th><th>Units</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for row in recent_requests %}
+                    <tr>
+                        <td>{{ row.patient_name }}</td>
+                        <td>{{ row.blood_group }}</td>
+                        <td>{{ row.units_requested }}</td>
+                        <td><span class="badge bg-secondary">{{ row.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

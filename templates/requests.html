@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Blood Request Management</h3>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-header">Create Blood Request</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('add_request') }}" class="row g-2">
+            <div class="col-md-3"><input class="form-control" name="patient_name" placeholder="Patient Name" required></div>
+            <div class="col-md-3"><input class="form-control" name="hospital_name" placeholder="Hospital Name" required></div>
+            <div class="col-md-2">
+                <select class="form-select" name="blood_group" required>
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                </select>
+            </div>
+            <div class="col-md-2"><input type="number" min="1" class="form-control" name="units_requested" placeholder="Units" required></div>
+            <div class="col-md-2"><input class="form-control" name="contact_number" placeholder="Contact" required></div>
+            <div class="col-md-2"><button class="btn btn-danger w-100">Submit</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">All Requests</div>
+    <div class="card-body table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Patient</th><th>Hospital</th><th>Group</th><th>Units</th><th>Contact</th><th>Status</th><th>Date</th>{% if session.get('role') == 'admin' %}<th>Action</th>{% endif %}</tr></thead>
+            <tbody>
+                {% for r in requests %}
+                <tr>
+                    <td>{{ r.patient_name }}</td>
+                    <td>{{ r.hospital_name }}</td>
+                    <td><strong>{{ r.blood_group }}</strong></td>
+                    <td>{{ r.units_requested }}</td>
+                    <td>{{ r.contact_number }}</td>
+                    <td><span class="badge bg-secondary">{{ r.status }}</span></td>
+                    <td>{{ r.request_date }}</td>
+                    {% if session.get('role') == 'admin' %}
+                    <td>
+                        <form method="POST" action="{{ url_for('update_request_status', request_id=r.id) }}" class="d-flex gap-2">
+                            <select class="form-select form-select-sm" name="status">
+                                <option {% if r.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option {% if r.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                <option {% if r.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                            <button class="btn btn-sm btn-danger">Update</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Donor Records</h3>
+
+{% if session.get('role') == 'admin' %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-header">Add New Donor</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('add_donor') }}" class="row g-2">
+            <div class="col-md-4"><input class="form-control" name="full_name" placeholder="Full Name" required></div>
+            <div class="col-md-2"><input class="form-control" type="number" name="age" placeholder="Age" required></div>
+            <div class="col-md-2">
+                <select class="form-select" name="gender" required><option>Male</option><option>Female</option></select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" name="blood_group" required>
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                </select>
+            </div>
+            <div class="col-md-2"><input class="form-control" name="phone" placeholder="Phone" required></div>
+            <div class="col-md-4"><input class="form-control" name="email" placeholder="Email"></div>
+            <div class="col-md-3"><input class="form-control" name="city" placeholder="City" required></div>
+            <div class="col-md-3"><input class="form-control" type="date" name="donation_date" required></div>
+            <div class="col-md-2"><button class="btn btn-danger w-100">Save</button></div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+    <div class="card-header">All Donors</div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th><th>Age</th><th>Gender</th><th>Group</th><th>Phone</th><th>City</th><th>Date</th>
+                    {% if session.get('role') == 'admin' %}<th>Action</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in donors %}
+                <tr>
+                    <td>{{ d.full_name }}</td>
+                    <td>{{ d.age }}</td>
+                    <td>{{ d.gender }}</td>
+                    <td><strong>{{ d.blood_group }}</strong></td>
+                    <td>{{ d.phone }}</td>
+                    <td>{{ d.city }}</td>
+                    <td>{{ d.donation_date }}</td>
+                    {% if session.get('role') == 'admin' %}
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_donor', donor_id=d.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

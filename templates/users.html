@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">User Management (Admin)</h3>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-header">Create System User</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('add_user') }}" class="row g-2">
+            <div class="col-md-4"><input class="form-control" name="username" placeholder="Username" required></div>
+            <div class="col-md-4"><input class="form-control" type="password" name="password" placeholder="Password" required></div>
+            <div class="col-md-2">
+                <select class="form-select" name="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-danger w-100">Create</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">Registered Users</div>
+    <div class="card-body table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Created At</th></tr></thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.username }}</td>
+                    <td><span class="badge bg-dark">{{ u.role }}</span></td>
+                    <td>{{ u.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

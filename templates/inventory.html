@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Blood Inventory</h3>
+
+<div class="card shadow-sm">
+    <div class="card-header">Stock Levels by Blood Group</div>
+    <div class="card-body table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Blood Group</th><th>Units Available</th><th>Last Updated</th>{% if session.get('role') == 'admin' %}<th>Update</th>{% endif %}</tr></thead>
+            <tbody>
+                {% for item in inventory %}
+                <tr>
+                    <td><strong>{{ item.blood_group }}</strong></td>
+                    <td class="{% if item.units_available < 10 %}text-danger fw-bold{% endif %}">{{ item.units_available }}</td>
+                    <td>{{ item.last_updated }}</td>
+                    {% if session.get('role') == 'admin' %}
+                    <td>
+                        <form method="POST" action="{{ url_for('update_inventory', item_id=item.id) }}" class="d-flex gap-2">
+                            <input type="number" name="units_available" class="form-control form-control-sm" min="0" value="{{ item.units_available }}" required>
+                            <button class="btn btn-sm btn-danger">Save</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
