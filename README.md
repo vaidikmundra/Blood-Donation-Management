@@ -103,22 +103,7 @@ Visit: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 - **Requests:** create and process blood requests
 - **Users (Admin only):** create system users and assign roles
 
-## Screenshots
 
-Add screenshots here after upload:
-
-- `docs/screenshots/login.png`
-- `docs/screenshots/dashboard.png`
-- `docs/screenshots/donors.png`
-- `docs/screenshots/inventory.png`
-- `docs/screenshots/requests.png`
-
-Example markdown:
-
-```md
-![Login](docs/screenshots/login.png)
-![Dashboard](docs/screenshots/dashboard.png)
-```
 
 ## Deployment Notes
 
